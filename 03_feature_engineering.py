@@ -70,9 +70,9 @@ df = df[df["grav"].notna()]
 df = df[df["grav"].between(1, 4)]
 df["grav"] = df["grav"].astype(int)
 
-# Non grave = 1 (indemne + blessé léger)
-# Grave = 2 ou 3 (hospitalisé + tué)
-df["grav_bin"] = df["grav"].apply(lambda g: 1 if g >= 3 else 0)
+# Codes officiels BAAC : 1 indemne, 2 tué, 3 blessé hospitalisé, 4 blessé léger
+# Grave = tué ou hospitalisé (2 ou 3)
+df["grav_bin"] = df["grav"].isin([2, 3]).astype(int)
 
 # jeu final
 df_final = df[features + ["grav_bin"]]

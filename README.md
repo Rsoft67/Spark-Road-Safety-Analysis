@@ -1,35 +1,35 @@
-# Road Accident Severity Prediction in France
+# How serious will a road accident be?
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](TON_LIEN_COLAB_ICI)
+Predicts how badly a person is hurt in a road accident in France, from the official accident files (BAAC) of 2021 to
+2023.
 
-## 📂 Documentation
-For a detailed analysis of the methodology, feature engineering, and final results, please refer to the full technical report:
-👉 **[View Project Report (PDF)](./Rapport_Projet_Accident.pdf)**
+**Skills shown:** Python, pandas, feature engineering, class imbalance (SMOTE), LightGBM, XGBoost, Optuna, SHAP.
 
-## 📌 Project Overview
-This project aims to predict the severity of road accidents in France using historical data from the **BAAC (Bulletins d'Analyse des Accidents Corporels)**. By merging and analyzing multiple datasets (characteristics, locations, vehicles, and users), we built a machine learning pipeline capable of distinguishing between "Non-Serious" and "Serious" accidents.
+## Results, and an error found afterwards
 
-## 🛠 Methodology & Tech Stack
-- **Data Engineering:** Merging 4 relational datasets and handling massive class imbalance.
-- **Problem Reformulation:** Transitioned from a 4-class problem to a **Binary Classification** (Non-Serious vs. Serious) to achieve higher model robustness.
-- **Algorithms:** Implementation of **LightGBM** (Light Gradient Boosting Machine) for its efficiency with tabular data.
-- **Optimization:** Automated hyperparameter tuning and feature selection.
-- **Interpretability:** Use of **SHAP Values** and Global Feature Importance to explain the biological and environmental factors influencing accident outcomes.
+The report gives an accuracy of 0.738 and an F1 score of 0.737 with LightGBM tuned by Optuna. **These figures do not
+measure what we intended.**
 
-## 📊 Key Results
-- **Final Model:** LightGBM
-- **Accuracy:** 0.738
-- **F1-Score:** 0.737
-- **Key Risk Factors:** Absence of safety equipment (seatbelts/helmets), user category (pedestrians/motorcyclists), gender, and impact type.
+In the official files, code 2 means *killed* and code 4 means *slightly injured*. We had read them the other way round.
+The "serious" group therefore held the hospitalised and the slightly injured, and people who were killed were counted as
+"not serious". The line is now corrected in `03_feature_engineering.py`, but the models have **not been run again**: the
+figures and charts of the report still come from the old version.
 
-## 📂 Project Structure
-* **src/**: Python scripts for data cleaning, merging, and feature engineering.
-* **notebooks/**: Jupyter notebooks containing the exploratory data analysis (EDA) and model training.
-* **Rapport_Projet_1.pdf**: Detailed technical report including methodology and results.
-* **README.md**: Project documentation.
+Lesson kept: check every code against the official documentation before training anything.
 
-## 🚀 Getting Started
-1. **View the Full Report:** For detailed insights, check the [Full PDF Report](./Rapport_Projet_1_NathanWOHL_RobinKHATIB_AlexandruNITESCUpdf.pdf).
-2. **Execution:** Open the notebook via the Colab badge or run locally:
-   ```bash
-   pip install lightgbm shap pandas scikit-learn matplotlib
+## Files
+
+| File | Content |
+|---|---|
+| `01_data_loading.py` | Joins the four yearly files (accident, place, vehicle, person) |
+| `02_eda_analysis.py` | Exploration |
+| `03_feature_engineering.py` | New variables and target |
+| `04_modeling.py` | First models |
+| `05_hyperparameter_tuning.py` | Search with Optuna |
+| `06_model_interpretation.py` | Variable importance and SHAP |
+| `Rapport_Projet_Accident.pdf` | Full report, in French, written before the correction |
+
+The data is not included: it can be downloaded from data.gouv.fr. The repository name mentions Spark, but the code uses
+pandas and scikit-learn.
+
+Team project at CY Tech: Nathan Wohl, Robin Khatib, Alexandru Nitescu.
